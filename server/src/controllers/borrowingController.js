@@ -170,6 +170,9 @@ const checkout = async (req, res) => {
 
     const bId = parseInt(bookId, 10);
     const uId = parseInt(userId, 10);
+    if (isNaN(bId) || isNaN(uId)) {
+      return res.status(400).json({ error: 'Invalid book or user ID.' });
+    }
 
     const book = await prisma.book.findUnique({ where: { id: bId } });
     if (!book) {
@@ -188,17 +191,17 @@ const checkout = async (req, res) => {
       return res.status(400).json({ error: 'This book is restricted to Read in Library only.' });
     }
 
+    const user = await prisma.user.findUnique({ where: { id: uId } });
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
     if (user.role === 'VISITOR' && borrowType === 'TAKE_OUT') {
       return res.status(400).json({ error: 'Visitor accounts are restricted to Read in Library only.' });
     }
 
     if (book.available_copies <= 2 && borrowType === 'TAKE_OUT') {
       return res.status(400).json({ error: 'This book has 2 or fewer copies available and can only be read inside the library.' });
-    }
-
-    const user = await prisma.user.findUnique({ where: { id: uId } });
-    if (!user) {
-      return res.status(404).json({ error: 'User not found' });
     }
 
     const settings = await prisma.librarySettings.findFirst();
