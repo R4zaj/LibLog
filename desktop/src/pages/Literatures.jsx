@@ -1384,8 +1384,16 @@ export default function Literatures() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
+                            onClick={() => handleViewQRCode(book)}
+                            className="p-1.5 text-gray-500 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded transition-colors cursor-pointer"
+                            title="View QR Code"
+                          >
+                            <QrCode size={15} />
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => handleEditClick(book)}
-                            className="p-1.5 text-gray-500 hover:text-primary-700 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded transition-colors"
+                            className="p-1.5 text-gray-500 hover:text-primary-700 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded transition-colors cursor-pointer"
                             title="Edit Circulation Book / Penalty"
                           >
                             <Edit3 size={15} />
