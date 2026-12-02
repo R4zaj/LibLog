@@ -211,7 +211,7 @@ export default function Borrowing() {
           });
         } else {
           setSuccessMessage({
-            title: 'Borrowing Successful',
+            title: 'Borrowed Successfully',
             description: 'The book checkout has been recorded.'
           });
         }
@@ -248,7 +248,7 @@ export default function Borrowing() {
           });
         } else {
           setSuccessMessage({
-            title: 'Return Successful',
+            title: 'Returned Successfully',
             description: 'The book has been marked as returned and inventory updated.'
           });
         }
@@ -694,7 +694,7 @@ export default function Borrowing() {
                     className="h-9 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-primary-800 hover:bg-primary-900 text-white text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {isCheckingOut && <Loader2 size={15} className="animate-spin" />}
-                    <span>{isCheckingOut ? 'Checking out...' : 'Confirm Checkout'}</span>
+                    <span>{isCheckingOut ? 'Borrowing...' : 'Confirm Borrow'}</span>
                   </button>
                 </div>
               </div>
